@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<!-- Add background color here -->
+<body bgcolor="#e6f2ff">
+    <center>
+        <font face="Arial" color="darkblue" size="6"><b>Student Registration Form</b></font>
+        <br><br>
+
+        <form action="#" enctype="multipart/form-data">
+            <font face="Verdana" color="black" size="4">
+                <table width="90%" border="0" cellspacing="20">
+                    <tr>
+                        <!-- Left Column -->
+                        <td width="50%" valign="top">
+                            <fieldset style="width:100%;">
+                                <legend><b>Personal Information</b></legend><br>
+
+                                <input type="text" name="fullname" placeholder="Full Name" size="40" required><br><br>
+                                <input type="text" name="fathername" placeholder="Father's Name" size="40" required><br><br>
+                                <input type="text" name="mothername" placeholder="Mother's Name" size="40" required><br><br>
+                                <input type="date" name="dob" required><br><br>
+
+                                Gender:<br>
+                                <input type="radio" name="gender" value="male" required> Male
+                                <input type="radio" name="gender" value="female"> Female
+                                <input type="radio" name="gender" value="other"> Other
+                                <br><br>
+
+                                <input type="text" name="aadhar" placeholder="Aadhar Card Number" size="40" required><br><br>
+                                <input type="text" name="nationality" placeholder="Nationality" size="40" required><br><br>
+                                <input type="text" name="category" placeholder="Category (Caste)" size="40" required><br><br>
+
+                                Hostel Required:
+                                <input type="radio" name="hostel" value="yes"> Yes
+                                <input type="radio" name="hostel" value="no"> No
+                                <br><br>
+
+                                Upload Photo:<br>
+                                <input type="file" name="photo"><br><br>
+                            </fieldset>
+                        </td>
+
+                        <!-- Right Column -->
+                        <td width="50%" valign="top">
+                            <fieldset style="width:100%;">
+                                <legend><b>Academic & Contact Info</b></legend><br>
+
+                                <input type="text" name="branch" placeholder="Branch" size="40" required><br><br>
+                                <input type="text" name="department" placeholder="Department" size="40" required><br><br>
+
+                                <select name="year" required>
+                                    <option value="" disabled selected>Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                </select><br><br>
+
+                                <input type="text" name="prn" placeholder="PRN" size="40" required><br><br>
+                                <input type="text" name="rollno" placeholder="Roll No." size="40" required><br><br>
+                                <input type="text" name="bloodgroup" placeholder="Blood Group" size="40" required><br><br>
+                                <input type="tel" name="mobile" placeholder="Mobile Number" size="40" required><br><br>
+                                <input type="email" name="email" placeholder="Gmail" size="40" required><br><br>
+
+                                Address:<br>
+                                <textarea name="address" rows="3" cols="40" placeholder="Enter full address" required></textarea><br><br>
+
+                                Emergency Contact:<br>
+                                <input type="text" name="emergency" placeholder="Emergency Contact Number" size="40" required><br><br>
+                            </fieldset>
+                        </td>
+                    </tr>
+
+                    <!-- Full-width section -->
+                    <tr>
+                        <td colspan="2">
+                            <fieldset>
+                                <legend><b>Additional Details</b></legend><br>
+
+                                Hobbies:<br>
+                                <textarea name="hobbies" rows="2" cols="100" placeholder="Your hobbies or interests"></textarea><br><br>
+
+                                Message:<br>
+                                <textarea name="message" rows="4" cols="100" placeholder="Any additional message or note"></textarea><br><br>
+
+                                <center>
+                                    <a href="club1.html">Click here to Register</a>
+                                  
+                                        <a href="club1.html">
+                                            <button type="button">Register</button>
+                                        </a>
+                                  
+                                </center>
+                            </fieldset>
+                        </td>
+                    </tr>
+                </table>
+            </font>
+        </form>
+    </center>
+</body>
+</html>

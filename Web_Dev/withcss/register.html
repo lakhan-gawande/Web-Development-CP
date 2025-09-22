@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration – Zephyr Club</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <h1>Zephyr Registration</h1>
+        <p>Join the team – Fill out the form below</p>
+    </header>
+
+    <main>
+        <form action="#">
+            <table>
+                <tr>
+                    <td>
+                        <fieldset>
+                            <legend>Personal Info</legend>
+                            <input type="text" placeholder="Full Name" required><br>
+                            <input type="text" placeholder="Father's Name" required><br>
+                            <input type="text" placeholder="Mother's Name" required><br>
+                            <input type="date" required><br>
+                            Gender:
+                            <input type="radio" name="gender"> Male
+                            <input type="radio" name="gender"> Female
+                            <input type="radio" name="gender"> Other<br>
+                            <input type="text" placeholder="Aadhar No." required><br>
+                            <input type="text" placeholder="Nationality" required><br>
+                            <input type="text" placeholder="Category" required><br>
+                            Hostel Required:
+                            <input type="radio" name="hostel"> Yes
+                            <input type="radio" name="hostel"> No<br>
+                            Upload Photo:
+                            <input type="file"><br>
+                        </fieldset>
+                    </td>
+
+                    <td>
+                        <fieldset>
+                            <legend>Academic & Contact</legend>
+                            <input type="text" placeholder="Branch" required><br>
+                            <input type="text" placeholder="Department" required><br>
+                            <select required>
+                                <option disabled selected>Year</option>
+                                <option>1st Year</option>
+                                <option>2nd Year</option>
+                                <option>3rd Year</option>
+                            </select><br>
+                            <input type="text" placeholder="PRN" required><br>
+                            <input type="text" placeholder="Roll No." required><br>
+                            <input type="text" placeholder="Blood Group" required><br>
+                            <input type="tel" placeholder="Mobile No." required><br>
+                            <input type="email" placeholder="Email" required><br>
+                            <textarea placeholder="Address" rows="3" required></textarea><br>
+                            <input type="text" placeholder="Emergency Contact" required><br>
+                        </fieldset>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <fieldset>
+                            <legend>Additional</legend>
+                            <textarea placeholder="Hobbies" rows="2"></textarea><br>
+                            <textarea placeholder="Message" rows="4"></textarea><br>
+                            <center>
+                                <button type="submit">Submit Registration</button>
+                            </center>
+                        </fieldset>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Zephyr Club – VIT Pune</p>
+    </footer>
+</body>
+</html>

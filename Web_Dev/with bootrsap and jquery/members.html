@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zephyr Club Members</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body {
+      font-family: 'Quicksand', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0e9ff 0%, #c9d6ff 100%);
+      background-attachment: fixed;
+      color: #2b082b;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    /* Navbar Customization */
+    .navbar {
+      background: rgba(108, 77, 156, 0.85) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(102, 51, 153, 0.18);
+      border-radius: 0 0 22px 22px;
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
+      animation: fadeInDown 1s;
+    }
+    .navbar-brand, .navbar-nav .nav-link {
+      color: #f0e9ff !important;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 1.15rem;
+      transition: color 0.3s;
+      text-shadow: 0 0 8px #b399ffcc;
+    }
+    .navbar-brand:hover, .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+      color: #ffe6ff !important;
+      text-shadow: 0 0 12px #d7c6ff;
+    }
+    .navbar-toggler {
+      border: none;
+      background: rgba(156, 105, 255, 0.2);
+    }
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 2px #b399ffcc;
+    }
+    .navbar .nav-link {
+      margin-right: 0.5rem;
+      border-radius: 18px;
+      padding: 0.5rem 1.2rem;
+      transition: background 0.3s, color 0.3s;
+    }
+    .navbar .nav-link:hover {
+      background: rgba(255,255,255,0.13);
+      color: #fff !important;
+    }
+    .navbar-brand img {
+      border-radius: 10px;
+      margin-right: 10px;
+      box-shadow: 0 2px 8px #b399ff55;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 1rem;
+      background: rgba(62, 36, 60, 0.13);
+      backdrop-filter: blur(5px);
+      border-radius: 0 0 18px 18px;
+      margin-bottom: 1.5rem;
+      animation: fadeIn 1.2s;
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      color: #2b082b;
+      text-shadow: 0 0 12px #a166a1;
+      letter-spacing: 0.06em;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #4b2a4b;
+      margin-top: 0.5rem;
+      max-width: 800px;
+      margin-inline: auto;
+    }
+    .intro {
+      padding: 1.5rem 2rem;
+      max-width: 900px;
+      margin: auto;
+      font-size: 1.1rem;
+      color: #4b2a4b;
+      text-align: center;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 15px;
+      margin-top: 1.5rem;
+      box-shadow: 0 4px 18px rgba(130, 75, 255, 0.08);
+      font-weight: 500;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .member-card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 1.5rem;
+      width: 280px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+      border: 1px solid #ffffff30;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.4,0,0.2,1);
+      animation: fadeInUp 1.2s;
+    }
+    .member-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .member-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.13);
+      border: 2px solid #cfa2ff;
+      transition: box-shadow 0.3s, border 0.3s;
+    }
+    .member-card img:hover {
+      box-shadow: 0 8px 30px #b399ffcc;
+      border: 2.5px solid #7c3aed;
+    }
+    .member-card h3 {
+      font-size: 1.3rem;
+      color: #4b2a4b;
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
+      margin-bottom: 0.3rem;
+    }
+    .role {
+      display: inline-block;
+      background: linear-gradient(to right, #ff9ff3, #c56cf0);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      color: #fff;
+      font-size: 0.9rem;
+      margin: 0.4rem 0;
+      letter-spacing: 0.03em;
+      box-shadow: 0 0 8px #cfa2ff;
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
+    }
+    .member-card p {
+      font-size: 0.95rem;
+      color: #6c479a;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      background: rgba(100, 35, 160, 0.85);
+      color: #e4dbff;
+      margin-top: 2rem;
+      border-radius: 18px 18px 0 0;
+      font-weight: 600;
+      font-size: 1rem;
+      backdrop-filter: blur(15px);
+      box-shadow: inset 0 1px 14px #b399ffcc;
+      letter-spacing: 0.03em;
+      user-select: none;
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0;}
+      to { opacity: 1;}
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 900px) {
+      main {
+        gap: 1.2rem;
+        padding: 1.2rem;
+      }
+      .member-card {
+        width: 90%;
+      }
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .intro {
+        font-size: 0.98rem;
+        padding: 1rem 0.5rem;
+      }
+      .member-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bootstrap Navbar Start -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="homei.html">
+        <img src="vitlogo.jpg" alt="VIT Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+        Zephyr Club VIT
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#zephyrNavbar" aria-controls="zephyrNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="zephyrNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="homei.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="members.html">Members</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="register.html">Register</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="achievments.html">Achievements</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about_us.html">About Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Bootstrap Navbar End -->
+
+  <header>
+    <img src="zephyr_logo.jpg" alt="Zephyr Club Logo" style="width: 110px; height: 110px; object-fit: contain; border-radius: 18px; box-shadow: 0 4px 18px #b399ff55; background: #fff; padding: 8px; margin-bottom: 1rem;">
+    <h1>Meet the Zephyr Team</h1>
+    <p>Our passionate and creative dance crew</p>
+  </header>
+
+  <div class="intro">
+    <p>
+      Zephyr is not just a dance club—it's a celebration of movement, spirit, and unity.
+      We are a group of passionate performers who believe in expression through rhythm.
+      From choreography to social media, our members contribute their hearts to make Zephyr thrive.
+    </p>
+  </div>
+
+  <main id="members">
+    <div class="member-card">
+      <img src="cord.jpg" alt="cord">
+      <h3>Janhavi Kale, Shravani, Priti</h3>
+      <div class="role">Coordinators</div>
+      <p>Leaders who keep our momentum strong with dedication and flair.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="finance.jpg" alt="finance">
+      <h3>Bhoomika, Dipasha, Prajwal</h3>
+      <div class="role">Finance Team</div>
+      <p>Ensuring dreams come to life by managing resources wisely.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="clg.jpg" alt="clg">
+      <h3>Devyani, Bhoomika, Riya</h3>
+      <div class="role">College Relations</div>
+      <p>Connecting Zephyr with VIT through enthusiasm and professionalism.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="choreo.jpg" alt="choreo">
+      <h3>Chanchal, Shruti</h3>
+      <div class="role">Choreographers</div>
+      <p>Crafting movements that narrate our journey through dance.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="sm.jpg" alt="sm">
+      <h3>Yuteeka, Dipasha</h3>
+      <div class="role">Social Media</div>
+      <p>Showcasing our passion to the world with creativity and tech-savvy flair.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Zephyr – VIT Pune</p>
+  </footer>
+
+  <script>
+    // Animation on scroll
+    const cards = document.querySelectorAll('.member-card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(card => observer.observe(card));
+
+    // Highlight active nav link
+    $(function() {
+      var path = window.location.pathname.split("/").pop();
+      if (path === "") path = "homei.html";
+      $('.navbar-nav .nav-link').each(function() {
+        var href = $(this).attr('href');
+        if (href === path) {
+          $(this).addClass('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

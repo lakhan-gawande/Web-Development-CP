@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration – Zephyr Club</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            max-width: 1000px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        fieldset {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        legend {
+            font-weight: 500;
+            color: #667eea;
+            padding: 0 1rem;
+            font-size: 1.2rem;
+            background: white;
+            border-radius: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 1rem;
+        }
+
+        td {
+            vertical-align: top;
+            padding: 0.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            opacity: 0.7;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            padding-left: 15px;
+        }
+
+        select {
+            appearance: none;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            table, tbody, tr, td {
+                display: block;
+                width: 100%;
+            }
+            
+            td {
+                padding: 0.2rem 0;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+        /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    header {
+        animation: fadeIn 1s ease forwards;
+    }
+
+    .form-container {
+        animation: fadeIn 1.5s ease forwards;
+    }
+
+    fieldset {
+        animation: slideUp 1s ease forwards;
+        transition: box-shadow 0.3s ease;
+    }
+
+    fieldset:hover {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    button {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+        animation: pulse 0.6s ease-in-out;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    input, select, textarea {
+        transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        transform: scale(1.02);
+    }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Zephyr Club Registration</h1>
+    <p>Join the future of innovation – Become part of our community</p>
+</header>
+
+<main>
+    <div class="form-container">
+        <form id="registrationForm">
+            <table>
+                <tr>
+                    <td>
+                        <fieldset>
+                            <legend><i class="fas fa-user"></i> Personal Info</legend>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-signature"></i>
+                                <input type="text" id="name" placeholder="Full Name" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-male"></i>
+                                <input type="text" id="fatherName" placeholder="Father's Name" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-female"></i>
+                                <input type="text" id="motherName" placeholder="Mother's Name" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-birthday-cake"></i>
+                                <input type="date" id="dob" required>
+                            </div>
+                            
+                            <label>Gender:</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" name="gender" id="male" value="male" required>
+                                    <label for="male"><i class="fas fa-mars"></i> Male</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="gender" id="female" value="female">
+                                    <label for="female"><i class="fas fa-venus"></i> Female</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="gender" id="other" value="other">
+                                    <label for="other"><i class="fas fa-genderless"></i> Other</label>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-id-card"></i>
+                                <input type="text" id="aadhar" placeholder="Aadhar No." required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-globe"></i>
+                                <input type="text" id="nationality" placeholder="Nationality" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-tag"></i>
+                                <input type="text" id="category" placeholder="Category" required>
+                            </div>
+                            
+                            <label>Hostel Required:</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" name="hostel" id="hostel-yes" value="yes" required>
+                                    <label for="hostel-yes"><i class="fas fa-home"></i> Yes</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="hostel" id="hostel-no" value="no">
+                                    <label for="hostel-no"><i class="fas fa-times"></i> No</label>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-camera"></i>
+                                <input type="file" id="photo" style="padding-left: 15px;">
+                            </div>
+                        </fieldset>
+                    </td>
+
+                    <td>
+                        <fieldset>
+                            <legend><i class="fas fa-graduation-cap"></i> Academic & Contact</legend>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-code-branch"></i>
+                                <select id="branch" required>
+                                    <option value="" disabled selected>Select B.Tech Branch</option>
+                                    <option value="Computer Engineering">Computer Engineering</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Electronics and Telecommunication">Electronics and Telecommunication</option>
+                                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                    <option value="Civil Engineering">Civil Engineering</option>
+                                    <option value="AI & Data Science">Artificial Intelligence & Data Science</option>
+                                    <option value="Electrical Engineering">Electrical Engineering</option>
+                                    <option value="Production Engineering">Production Engineering</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-university"></i>
+                                <input type="text" id="department" placeholder="Department" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-calendar-alt"></i>
+                                <select id="year" required>
+                                    <option value="" disabled selected>Year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-id-badge"></i>
+                                <input type="text" id="prn" placeholder="PRN" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-sort-numeric-up"></i>
+                                <input type="text" id="rollNo" placeholder="Roll No." required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-tint"></i>
+                                <input type="text" id="bloodGroup" placeholder="Blood Group" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-mobile-alt"></i>
+                                <input type="tel" id="mobile" placeholder="Mobile No." required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" placeholder="Email" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <textarea id="address" placeholder="Address" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-phone-alt"></i>
+                                <input type="text" id="emergencyContact" placeholder="Emergency Contact" required>
+                            </div>
+                        </fieldset>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <fieldset>
+                            <legend><i class="fas fa-plus-circle"></i> Additional</legend>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-heart"></i>
+                                <textarea id="hobbies" placeholder="Hobbies" rows="2"></textarea>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-comment-dots"></i>
+                                <textarea id="message" placeholder="Message" rows="4"></textarea>
+                            </div>
+                            
+                            <div style="text-align: center;">
+                                <button type="submit">
+                                    <i class="fas fa-paper-plane"></i> Submit Registration
+                                </button>
+                            </div>
+                        </fieldset>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Zephyr Club – VIT Pune | Crafted with <i class="fas fa-heart" style="color: #ff4757;"></i> for innovators</p>
+</footer>
+
+<script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate form
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        
+        if (!name.trim()) {
+            alert('Please enter your full name.');
+            return;
+        }
+        
+        if (!emailPattern.test(email)) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        
+        // If validation passes
+        const button = document.querySelector('button[type="submit"]');
+        button.innerHTML = '<i class="fas fa-check"></i> Registration Successful!';
+        button.style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+        
+        // Reset button after 2 seconds
+        setTimeout(() => {
+            button.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Registration';
+            button.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        }, 2000);
+        
+        // In a real application, you would submit the form data to a server here
+        // For demo purposes, we're just showing the success message
+    });
+</script>
+
+</body>
+</html>

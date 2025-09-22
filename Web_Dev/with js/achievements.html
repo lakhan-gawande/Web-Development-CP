@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zephyr Club Achievements</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, rgba(170, 140, 197, 0.9), rgba(101, 42, 105, 0.95));
+      overflow-x: hidden;
+      color: #070410;
+      position: relative;
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0; left: 0;
+      filter: brightness(0.75);
+    }
+    header {
+      background: rgba(106, 72, 143, 0.6);
+      padding: 2rem;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 8px 30px rgba(118, 80, 133, 0.5);
+      backdrop-filter: blur(18px);
+      margin-bottom: 2rem;
+      animation: slideDown 1s ease forwards;
+      border: 1px solid rgba(255 255 255 / 0.15);
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: #050110;
+      text-shadow: 0 0 8px rgba(230, 210, 255, 0.9);
+      letter-spacing: 0.05em;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 3rem;
+      background: rgba(73, 54, 97, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 14px 48px rgba(135, 53, 220, 0.55);
+      backdrop-filter: blur(24px);
+      animation: fadeInMain 1.5s ease forwards;
+      border: 1px solid rgba(132, 100, 100, 0.2);
+    }
+    @keyframes fadeInMain {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    section {
+      text-align: center;
+    }
+    section p {
+      font-size: 1.3rem;
+      color: #19181a;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 0 6px rgba(180 170 255 / 0.7);
+      font-weight: 500;
+    }
+    h2 {
+      color: #e9dbff;
+      font-size: 2.3rem;
+      margin-top: 3rem;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 0 10px rgba(210, 180, 255, 0.9);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    ul {
+      list-style: none;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      padding: 0;
+    }
+    ul li {
+      background: rgba(115, 58, 210, 0.3);
+      padding: 1.1rem 1.8rem;
+      border-radius: 14px;
+      margin: 0.8rem 0;
+      font-size: 1.15rem;
+      color: #b6b4bc;
+      box-shadow: 0 6px 22px rgba(130, 75, 255, 0.3);
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+      border: 1px solid rgba(255 255 255 / 0.15);
+      font-weight: 500;
+    }
+    ul li.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    ul li:hover {
+      background: rgba(145, 95, 255, 0.5);
+      box-shadow: 0 8px 30px rgba(150, 100, 255, 0.55);
+      transform: scale(1.06);
+      color: #f5ebff;
+    }
+    footer {
+      background: rgba(100, 35, 160, 0.75);
+      color: #e4dbff;
+      text-align: center;
+      padding: 1.2rem;
+      margin-top: 3rem;
+      border-radius: 18px 18px 0 0;
+      font-weight: 600;
+      font-size: 1rem;
+      backdrop-filter: blur(15px);
+      box-shadow: inset 0 1px 14px #b399ffcc;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+    @media (max-width: 768px) {
+      main {
+        padding: 1.8rem 1.6rem;
+      }
+      header h1 {
+        font-size: 2.4rem;
+      }
+      h2 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <header>
+    <h1>Zephyr Club Achievements</h1>
+  </header>
+
+  <main>
+    <section>
+      <p>Discover the milestones Zephyr has achieved and the impact we've made in the VIT community through creativity, passion, and relentless dedication.</p>
+
+      <h2>Major Events</h2>
+      <ul>
+        <li><strong>Zephyr Annual Fest 2024</strong> – A cultural extravaganza celebrating talent and unity</li>
+        <li><strong>Street Dance Battle</strong> – High-energy inter-college competition showcasing skills</li>
+        <li><strong>Flash Mob Awareness Drive</strong> – Creative social awareness through impactful dance</li>
+      </ul>
+
+      <h2>Achievements</h2>
+      <ul>
+        <li>1st Prize – Inter-VIT Dance Competition 2023</li>
+        <li>Top 3 – Techno-Cultural Fest at COEP</li>
+        <li>Most Energetic Club – VIT Student Council Award</li>
+      </ul>
+
+      <h2>Collaborations</h2>
+      <ul>
+        <li>Choreography Masterclass – Guest artists from Mumbai inspiring new moves</li>
+        <li>NSS Street Performances – Promoting social causes with art and dance</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Zephyr – VIT Pune</p>
+  </footer>
+
+  <!-- Particle.js library -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 60 },
+        color: { value: "#cfa2ff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.45 },
+        size: { value: 3 },
+        line_linked: {
+          enable: true,
+          distance: 130,
+          color: "#d1aaff",
+          opacity: 0.35,
+          width: 1.5
+        },
+        move: {
+          enable: true,
+          speed: 1.8,
+          direction: "none",
+          random: false,
+          straight: false,
+          bounce: false
+        }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: "repulse" },
+          onclick: { enable: true, mode: "push" }
+        },
+        modes: {
+          repulse: { distance: 110 },
+          push: { particles_nb: 5 }
+        }
+      },
+      retina_detect: true
+    });
+
+    // Scroll animation for list items
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll("ul li").forEach(li => observer.observe(li));
+  </script>
+</body>
+</html>

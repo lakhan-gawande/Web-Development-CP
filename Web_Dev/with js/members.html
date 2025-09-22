@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zephyr Club Members</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #5e546f, #6c479a);
+      background-attachment: fixed;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 1rem;
+      background: rgba(62, 36, 60, 0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: #2b082b;
+      text-shadow: 0 0 12px #a166a1;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #0e0d0e;
+      margin-top: 0.5rem;
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    .intro {
+      padding: 1.5rem 2rem;
+      max-width: 900px;
+      margin: auto;
+      font-size: 1.1rem;
+      color: #f0ebef;
+      text-align: center;
+      line-height: 1.6;
+      background: rgba(50, 47, 47, 0.1);
+      border-radius: 15px;
+      margin-top: 1.5rem;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .member-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 1.5rem;
+      width: 280px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border: 1px solid #ffffff30;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .member-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .member-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .member-card h3 {
+      font-size: 1.3rem;
+      color: #161516;
+    }
+
+    .role {
+      display: inline-block;
+      background: linear-gradient(to right, #ff9ff3, #c56cf0);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      color: #fff;
+      font-size: 0.9rem;
+      margin: 0.4rem 0;
+    }
+
+    .member-card p {
+      font-size: 0.95rem;
+      color: #fceaff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.4);
+      color: #ffdfff;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .member-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Meet the Zephyr Team</h1>
+    <p>Our passionate and creative dance crew</p>
+  </header>
+
+  <div class="intro">
+    <p>
+      Zephyr is not just a dance club—it's a celebration of movement, spirit, and unity.
+      We are a group of passionate performers who believe in expression through rhythm.
+      From choreography to social media, our members contribute their hearts to make Zephyr thrive.
+    </p>
+  </div>
+
+  <main id="members">
+    <div class="member-card">
+      <img src="cord.jpg" alt="cord">
+      <h3>Janhavi Kale, Shravani, Priti</h3>
+      <div class="role">Coordinators</div>
+      <p>Leaders who keep our momentum strong with dedication and flair.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="finance.jpg" alt="finance">
+      <h3>Bhoomika, Dipasha, Prajwal</h3>
+      <div class="role">Finance Team</div>
+      <p>Ensuring dreams come to life by managing resources wisely.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="clg.jpg" alt="clg">
+      <h3>Devyani, Bhoomika, Riya</h3>
+      <div class="role">College Relations</div>
+      <p>Connecting Zephyr with VIT through enthusiasm and professionalism.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="choreo.jpg" alt="choreo">
+      <h3>Chanchal, Shruti</h3>
+      <div class="role">Choreographers</div>
+      <p>Crafting movements that narrate our journey through dance.</p>
+    </div>
+
+    <div class="member-card">
+      <img src="sm.jpg" alt="sm">
+      <h3>Yuteeka, Dipasha</h3>
+      <div class="role">Social Media</div>
+      <p>Showcasing our passion to the world with creativity and tech-savvy flair.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Zephyr – VIT Pune</p>
+  </footer>
+
+  <script>
+    // Animation on scroll
+    const cards = document.querySelectorAll('.member-card');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    cards.forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>

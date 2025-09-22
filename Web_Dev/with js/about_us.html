@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Zephyr Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #2c003e, #cda3ff);
+      color: #1a1a1a; /* Dark text for readability */
+    }
+
+    header {
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 2rem;
+      text-align: center;
+      animation: fadeSlideDown 1.2s ease-out;
+      box-shadow: 0 0 15px rgba(77, 0, 130, 0.5);
+      border-radius: 0 0 15px 15px;
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      margin: 0;
+      color: #000; /* Black */
+      text-shadow: none;
+    }
+
+    section {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 1.5rem auto;
+      transition: transform 0.3s ease;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(75, 0, 130, 0.2);
+    }
+
+    section:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(75, 0, 130, 0.35);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid #4b0082;
+      padding-bottom: 0.5rem;
+      color: #3a0066; /* Dark purple */
+      text-shadow: 0 0 5px #b399ff;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      color: #222;
+    }
+
+    .values ul {
+      margin-top: 0.5rem;
+    }
+
+    button {
+      background-color: #4b0082;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 10px #8a2be2;
+    }
+
+    button:hover {
+      background-color: #6a0dad;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #d1b3ff;
+    }
+
+    footer {
+      background-color: rgba(118, 78, 166, 0.85); /* Slightly more opaque */
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+      box-shadow: inset 0 1px 5px #8a2be2;
+    }
+
+    .social-links {
+      margin-top: 0.5rem;
+    }
+
+    .social-links a {
+      color: #dcd6f7; /* Light lavender for visibility */
+      margin: 0 10px;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+      text-shadow: 0 0 8px #b399ff;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.2);
+      color: #6a0dad;
+      text-shadow: 0 0 10px #d1b3ff;
+    }
+
+    /* Animation on scroll */
+    .animate-section {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+
+    .animate-section.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Keyframes */
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>About Zephyr Club</h1>
+  </header>
+
+  <section class="animate-section">
+    <h2>Our Mission</h2>
+    <p>
+      At Zephyr Club, VIT Pune, we strive to foster innovation, creativity, and collaboration among students. 
+      Our mission is to create a vibrant platform for aspiring tech enthusiasts, artists, and leaders 
+      to showcase their talents and make a lasting impact.
+    </p>
+  </section>
+
+  <section class="animate-section">
+    <h2>Our Vision</h2>
+    <p>
+      We envision a campus where every student feels empowered to explore their passions, develop skills, 
+      and contribute to a dynamic, inclusive, and forward-thinking community.
+    </p>
+  </section>
+
+  <section class="animate-section">
+    <h2>What We Do</h2>
+    <p>
+      Zephyr Club organizes a range of events, including technical workshops, hackathons, cultural festivals, 
+      guest lectures, and community service initiatives. We believe in learning by doing and 
+      encourage active participation in all our activities.
+    </p>
+  </section>
+
+  <section class="values animate-section">
+    <h2>Our Core Values</h2>
+    <ul>
+      <li>Innovation and Creativity</li>
+      <li>Integrity and Responsibility</li>
+      <li>Diversity and Inclusion</li>
+      <li>Collaboration and Teamwork</li>
+      <li>Excellence in All We Do</li>
+    </ul>
+    <button>Join Zephyr</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Zephyr Club, VIT Pune. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Animate sections on scroll
+    const sections = document.querySelectorAll('.animate-section');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
